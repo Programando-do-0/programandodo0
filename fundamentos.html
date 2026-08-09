@@ -93,50 +93,167 @@
 
 </header>
 
-<article class="slide active">
+<main>
+
+    <section class="learning-slider">
+
+        <!-- Botão anterior -->
+        <button class="slide-arrow prev" id="prev-slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+
+        <!-- Slides -->
+        <div class="slides">
+
+            <!-- FUNDAMENTOS -->
+            <section class="slide active">
+
+                <div class="slide-header">
+
+                    <h1>Fundamentos</h1>
+
+                    <p>
+                        Aprenda toda a base da programação antes de começar
+                        a desenvolver projetos.
+                    </p>
+
+                </div>
+
+                <div class="topics">
+
+                    <a href="logica-programacao.html" class="topic">
+                        Lógica de Programação
+                    </a>
+
+                    <a href="algoritmos.html" class="topic">
+                        Algoritmos
+                    </a>
+
+                    <a href="fluxogramas.html" class="topic">
+                        Fluxogramas
+                    </a>
+
+                    <a href="pseudocodigo.html" class="topic">
+                        Pseudocódigo
+                    </a>
+
+                    <a href="variaveis.html" class="topic">
+                        Variáveis
+                    </a>
+
+                    <a href="tipos-dados.html" class="topic">
+                        Tipos de Dados
+                    </a>
+
+                    <a href="operadores.html" class="topic">
+                        Operadores
+                    </a>
+
+                    <a href="condicionais.html" class="topic">
+                        Condicionais
+                    </a>
+
+                    <a href="lacos.html" class="topic">
+                        Laços
+                    </a>
+
+                    <a href="funcoes.html" class="topic">
+                        Funções
+                    </a>
+
+                </div>
+
+                <div class="slide-footer">
+                    <a href="fundamentos.html" class="btn-slide">
+                        Ver mais
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- DESENVOLVIMENTO WEB -->
+            <section class="slide">
+
+                <div class="slide-header">
+
+                    <h1>Desenvolvimento Web</h1>
+
+                    <p>
+                        Aprenda a criar páginas e aplicações para a Web.
+                    </p>
+
+                </div>
+
+                <div class="topics">
+
+                    <a href="html.html" class="topic">HTML</a>
+                    <a href="css.html" class="topic">CSS</a>
+                    <a href="javascript.html" class="topic">JavaScript</a>
+                    <a href="dom.html" class="topic">DOM</a>
+                    <a href="responsividade.html" class="topic">
+                        Responsividade
+                    </a>
+                    <a href="acessibilidade.html" class="topic">
+                        Acessibilidade
+                    </a>
+
+                </div>
+
+                <div class="slide-footer">
+                    <a href="desenvolvimento-web.html" class="btn-slide">
+                        Ver mais
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- FERRAMENTAS -->
+          <section class="slide" id="ferramentas">
 
     <div class="slide-header">
 
-        <h1>Fundamentos</h1>
+        <h1>Ferramentas</h1>
 
         <p>
-            Aprenda toda a base da programação antes de começar
-            a desenvolver projetos.
+            Conheça as ferramentas utilizadas no desenvolvimento.
         </p>
 
     </div>
 
     <div class="topics">
 
-        <div class="topic">Lógica de Programação</div>
-        <div class="topic">Algoritmos</div>
-        <div class="topic">Fluxogramas</div>
-        <div class="topic">Pseudocódigo</div>
-        <div class="topic">Variáveis</div>
-        <div class="topic">Tipos de Dados</div>
-        <div class="topic">Operadores</div>
-        <div class="topic">Entrada e Saída</div>
-        <div class="topic">Condicionais</div>
-        <div class="topic">Laços</div>
-        <div class="topic">Funções</div>
-        <div class="topic">Vetores</div>
-        <div class="topic">Matrizes</div>
-
-        
+        <a href="vscode.html" class="topic">VS Code</a>
+        <a href="terminal.html" class="topic">Terminal</a>
+        <a href="git.html" class="topic">Git</a>
+        <a href="github.html" class="topic">GitHub</a>
+        <a href="devtools.html" class="topic">DevTools</a>
 
     </div>
 
     <div class="slide-footer">
 
-        <a href="#" class="btn-slide">
-
+        <a href="ferramentas.html" class="btn-slide">
             Ver mais
-
         </a>
 
     </div>
 
-</article>
+</section>
+
+        </div>
+
+
+        <!-- Botão próximo -->
+        <button class="slide-arrow next" id="next-slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </section>
+
+</main>
 
 
 
@@ -159,7 +276,76 @@
 
     </footer>
 
-    <script src="main.js"></script>
+    <script>
+const slides = document.querySelectorAll(".slide");
+const nextButton = document.getElementById("next-slide");
+const prevButton = document.getElementById("prev-slide");
+
+let currentSlide = 0;
+
+
+function showSlide(index) {
+
+    slides.forEach(function(slide) {
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+
+}
+
+
+// =========================================================
+// ABRIR UM SLIDE ESPECÍFICO PELA URL
+// =========================================================
+
+if (window.location.hash === "#ferramentas") {
+
+    currentSlide = Array.from(slides).findIndex(function(slide) {
+        return slide.id === "ferramentas";
+    });
+
+    if (currentSlide !== -1) {
+        showSlide(currentSlide);
+    }
+
+}
+
+
+// =========================================================
+// PRÓXIMO SLIDE
+// =========================================================
+
+nextButton.addEventListener("click", function() {
+
+    currentSlide++;
+
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+
+});
+
+
+// =========================================================
+// SLIDE ANTERIOR
+// =========================================================
+
+prevButton.addEventListener("click", function() {
+
+    currentSlide--;
+
+    if (currentSlide < 0) {
+        currentSlide = slides.length - 1;
+    }
+
+    showSlide(currentSlide);
+
+});
+</script>
+
 
 </body>
 </html>
