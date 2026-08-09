@@ -174,40 +174,44 @@
 
 
             <!-- DESENVOLVIMENTO WEB -->
-            <section class="slide">
+    <section class="slide" id="desenvolvimento-web">
 
-                <div class="slide-header">
+    <div class="slide-header">
 
-                    <h1>Desenvolvimento Web</h1>
+        <h1>Desenvolvimento Web</h1>
 
-                    <p>
-                        Aprenda a criar páginas e aplicações para a Web.
-                    </p>
+        <p>
+            Aprenda a criar páginas e aplicações para a Web.
+        </p>
 
-                </div>
+    </div>
 
-                <div class="topics">
+    <div class="topics">
 
-                    <a href="html.html" class="topic">HTML</a>
-                    <a href="css.html" class="topic">CSS</a>
-                    <a href="javascript.html" class="topic">JavaScript</a>
-                    <a href="dom.html" class="topic">DOM</a>
-                    <a href="responsividade.html" class="topic">
-                        Responsividade
-                    </a>
-                    <a href="acessibilidade.html" class="topic">
-                        Acessibilidade
-                    </a>
+        <a href="html.html" class="topic">HTML</a>
+        <a href="css.html" class="topic">CSS</a>
+        <a href="javascript.html" class="topic">JavaScript</a>
+        <a href="dom.html" class="topic">DOM</a>
 
-                </div>
+        <a href="responsividade.html" class="topic">
+            Responsividade
+        </a>
 
-                <div class="slide-footer">
-                    <a href="desenvolvimento-web.html" class="btn-slide">
-                        Ver mais
-                    </a>
-                </div>
+        <a href="acessibilidade.html" class="topic">
+            Acessibilidade
+        </a>
 
-            </section>
+    </div>
+
+    <div class="slide-footer">
+
+        <a href="desenvolvimento-web.html" class="btn-slide">
+            Ver mais
+        </a>
+
+    </div>
+
+</section>
 
 
             <!-- FERRAMENTAS -->
@@ -276,76 +280,65 @@
 
     </footer>
 
-    <script>
-const slides = document.querySelectorAll(".slide");
-const nextButton = document.getElementById("next-slide");
-const prevButton = document.getElementById("prev-slide");
 
-let currentSlide = 0;
-
-
-function showSlide(index) {
-
-    slides.forEach(function(slide) {
-        slide.classList.remove("active");
-    });
-
-    slides[index].classList.add("active");
-
-}
-
-
-// =========================================================
-// ABRIR UM SLIDE ESPECÍFICO PELA URL
-// =========================================================
-
-if (window.location.hash === "#ferramentas") {
-
-    currentSlide = Array.from(slides).findIndex(function(slide) {
-        return slide.id === "ferramentas";
-    });
-
-    if (currentSlide !== -1) {
-        showSlide(currentSlide);
-    }
-
-}
-
-
-// =========================================================
-// PRÓXIMO SLIDE
-// =========================================================
-
-nextButton.addEventListener("click", function() {
-
-    currentSlide++;
-
-    if (currentSlide >= slides.length) {
-        currentSlide = 0;
-    }
-
-    showSlide(currentSlide);
-
-});
-
-
-// =========================================================
-// SLIDE ANTERIOR
-// =========================================================
-
-prevButton.addEventListener("click", function() {
-
-    currentSlide--;
-
-    if (currentSlide < 0) {
-        currentSlide = slides.length - 1;
-    }
-
-    showSlide(currentSlide);
-
-});
-</script>
-
+        <script>
+            const slides = document.querySelectorAll(".slide");
+            const nextButton = document.getElementById("next-slide");
+            const prevButton = document.getElementById("prev-slide");
+            
+            let currentSlide = 0;
+            
+            
+            function showSlide(index) {
+            
+                slides.forEach(function(slide) {
+            slide.classList.remove("active");
+                });
+            
+                slides[index].classList.add("active");
+            }
+            
+            
+            const hash = window.location.hash;
+            
+            if (hash) {
+            
+                const slideId = hash.substring(1);
+            
+                const slideIndex = Array.from(slides).findIndex(function(slide) {
+            return slide.id === slideId;
+                });
+            
+                if (slideIndex !== -1) {
+            currentSlide = slideIndex;
+            showSlide(currentSlide);
+                }
+            }
+            
+            
+            nextButton.addEventListener("click", function() {
+            
+                currentSlide++;
+            
+                if (currentSlide >= slides.length) {
+            currentSlide = 0;
+                }
+            
+                showSlide(currentSlide);
+            });
+            
+            
+            prevButton.addEventListener("click", function() {
+            
+                currentSlide--;
+            
+                if (currentSlide < 0) {
+            currentSlide = slides.length - 1;
+                }
+            
+                showSlide(currentSlide);
+            });
+        </script>
 
 </body>
 </html>

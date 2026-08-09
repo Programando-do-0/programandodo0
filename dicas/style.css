@@ -1,0 +1,1249 @@
+
+
+@charset "UTF-8";
+
+:root {
+
+    /* Fundos */
+    --background-primary: #050A14;
+    --background-secondary: #0A1B3D;
+
+    /* Marca */
+    --primary-color: #00C8FF;
+    --secondary-color: #2196F3;
+
+    /* Textos */
+    --text-primary: #FFFFFF;
+    --text-secondary: #D9D9D9;
+
+    /* Header */
+    --header-bg: #0A1B3D;
+
+    /* Botões */
+    --button-primary: #00C8FF;
+    --button-secondary: #2196F3;
+
+    /* Hover */
+    --hover-color: #00C8FF;
+
+    /* Fontes */
+    --font-title: 'Montserrat', sans-serif;
+    --font-menu: 'Poppins', sans-serif;
+    --font-text: 'Inter', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: var(--font-text);
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    transition: .5s;
+}
+
+
+/* =========================================================
+   2. BARRA DE PESQUISA
+========================================================= */
+
+.hero-wrapper {
+    position: relative;
+}
+
+
+.buscar-box {
+
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 0;
+    height: 55px;
+
+    background: #fff;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    transition: .4s ease;
+
+    z-index: 999;
+}
+
+
+.buscar-box.ativar {
+    width: 450px;
+}
+
+
+.input-buscar {
+    flex: 1;
+    height: 100%;
+}
+
+
+.input-buscar input {
+
+    width: 100%;
+    height: 55px;
+
+    border: none;
+    outline: none;
+
+    padding: 0 20px;
+
+    font-size: 16px;
+}
+
+
+.btn-fechar {
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+
+.btn-fechar i {
+
+    color: #222;
+
+    font-size: 22px;
+}
+
+
+.menu.esconder {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   3. TEMA CLARO
+========================================================= */
+
+body.dark {
+
+    --background-primary: #FFFFFF;
+    --background-secondary: #F5F5F5;
+
+    --text-primary: #050A14;
+    --text-secondary: #444444;
+
+    --header-bg: #FFFFFF;
+
+    --primary-color: #0077CC;
+    --secondary-color: #2196F3;
+}
+
+
+.logo-light {
+    display: none !important;
+}
+
+
+body.dark .logo-dark {
+    display: none !important;
+}
+
+
+body.dark .logo-light {
+    display: block !important;
+}
+
+
+/* =========================================================
+   4. HEADER / NAVBAR
+========================================================= */
+
+.navbar {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    height: 90px;
+
+    padding: 0 40px;
+
+    background-color: transparent;
+}
+
+
+.logo img {
+
+    width: 200px;
+
+    height: auto;
+
+    display: block;
+}
+
+
+.menu {
+
+    display: flex;
+
+    gap: 20px;
+
+    list-style: none;
+
+    margin-left: 110px;
+
+    transition: .5s;
+}
+
+
+.menu a {
+
+    position: relative;
+
+    text-decoration: none;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-menu);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+
+.menu a:hover {
+
+    color: var(--primary-color);
+}
+
+
+.menu a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -8px;
+
+    width: 100%;
+
+    height: 2px;
+
+    background-color: var(--primary-color);
+}
+
+
+.menu a:hover::after {
+
+    width: 100%;
+}
+
+
+.header-actions {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.header-actions button {
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background-color: rgba(255,255,255,.05);
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.header-actions button:hover {
+
+    background-color: var(--primary-color);
+
+    color: #050A14;
+}
+
+
+/* =========================================================
+   5. HERO
+========================================================= */
+
+.tips-hero {
+
+    width: 100%;
+
+    padding: 90px 30px 80px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(0, 200, 255, .12),
+            transparent 55%
+        );
+}
+
+
+.tips-hero-content {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+}
+
+
+.tips-label,
+.section-label {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-family: var(--font-menu);
+
+    font-size: .8rem;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.tips-hero h1 {
+
+    margin-bottom: 22px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-title);
+
+    font-size: 4rem;
+
+    font-weight: 800;
+}
+
+
+.tips-hero h1::after {
+
+    content: "";
+
+    display: block;
+
+    width: 70px;
+
+    height: 3px;
+
+    margin: 20px auto 0;
+
+    background: var(--primary-color);
+
+    border-radius: 10px;
+}
+
+
+.tips-hero p {
+
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    color: var(--text-secondary);
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   6. SEÇÕES
+========================================================= */
+
+.tips-section {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 80px 30px;
+}
+
+
+.section-header {
+
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+
+.section-header h2 {
+
+    margin-bottom: 18px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-title);
+
+    font-size: 2.4rem;
+
+    font-weight: 800;
+}
+
+
+.section-header p {
+
+    color: var(--text-secondary);
+
+    font-size: 1rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   7. ETAPAS DE APRENDIZAGEM
+========================================================= */
+
+.learning-steps {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 15px;
+}
+
+
+.step-card {
+
+    position: relative;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background: var(--background-secondary);
+
+    border: 1px solid rgba(0,200,255,.12);
+
+    border-radius: 14px;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+
+.step-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: rgba(0,200,255,.45);
+}
+
+
+.step-number {
+
+    position: absolute;
+
+    top: 15px;
+    right: 18px;
+
+    color: rgba(0,200,255,.3);
+
+    font-family: var(--font-title);
+
+    font-size: .8rem;
+
+    font-weight: 800;
+}
+
+
+.step-icon {
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 12px;
+
+    background: rgba(0,200,255,.1);
+
+    color: var(--primary-color);
+
+    font-size: 1.3rem;
+}
+
+
+.step-card h3 {
+
+    margin-bottom: 12px;
+
+    font-family: var(--font-title);
+
+    font-size: 1.1rem;
+}
+
+
+.step-card p {
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   8. DICAS DE ESTUDO
+========================================================= */
+
+.tips-study {
+
+    max-width: 1200px;
+}
+
+
+.tips-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+
+.tip-card {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding: 28px;
+
+    background: var(--background-secondary);
+
+    border: 1px solid rgba(0,200,255,.12);
+
+    border-radius: 14px;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+
+.tip-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: rgba(0,200,255,.4);
+}
+
+
+.tip-icon {
+
+    min-width: 50px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(0,200,255,.1);
+
+    color: var(--primary-color);
+
+    font-size: 1.2rem;
+}
+
+
+.tip-content h3 {
+
+    margin-bottom: 10px;
+
+    font-family: var(--font-title);
+
+    font-size: 1.15rem;
+}
+
+
+.tip-content p {
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. BOAS PRÁTICAS
+========================================================= */
+
+.practice-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+.practice-card {
+
+    padding: 30px;
+
+    background: var(--background-secondary);
+
+    border: 1px solid rgba(0,200,255,.12);
+
+    border-radius: 14px;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+
+.practice-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: rgba(0,200,255,.4);
+}
+
+
+.practice-card > i {
+
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--primary-color);
+
+    font-size: 1.5rem;
+}
+
+
+.practice-card h3 {
+
+    margin-bottom: 12px;
+
+    font-family: var(--font-title);
+
+    font-size: 1.1rem;
+}
+
+
+.practice-card p {
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   10. ERROS COMUNS
+========================================================= */
+
+.mistakes-section {
+
+    max-width: 1000px;
+}
+
+
+.mistakes-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.mistake-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px 25px;
+
+    background: var(--background-secondary);
+
+    border: 1px solid rgba(255,255,255,.06);
+
+    border-radius: 12px;
+
+    transition: border-color .3s ease;
+}
+
+
+.mistake-card:hover {
+
+    border-color: rgba(0,200,255,.3);
+}
+
+
+.mistake-icon {
+
+    min-width: 48px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255,80,80,.08);
+
+    color: #ff6b6b;
+
+    font-size: 1.1rem;
+}
+
+
+.mistake-card h3 {
+
+    margin-bottom: 7px;
+
+    font-family: var(--font-title);
+
+    font-size: 1rem;
+}
+
+
+.mistake-card p {
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   11. CHECKLIST
+========================================================= */
+
+.checklist-section {
+
+    max-width: 850px;
+}
+
+
+.checklist {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.check-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    background: var(--background-secondary);
+
+    border: 1px solid rgba(0,200,255,.1);
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        border-color .3s ease;
+}
+
+
+.check-item:hover {
+
+    border-color: rgba(0,200,255,.35);
+}
+
+
+.check-item input {
+
+    display: none;
+}
+
+
+.check-icon {
+
+    min-width: 25px;
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgba(0,200,255,.4);
+
+    border-radius: 6px;
+
+    color: transparent;
+
+    transition: .3s;
+}
+
+
+.check-item input:checked + .check-icon {
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    color: #050A14;
+}
+
+
+.check-item input:checked ~ span:last-child {
+
+    color: var(--text-primary);
+
+    text-decoration: line-through;
+
+    opacity: .6;
+}
+
+
+/* =========================================================
+   12. FRASE FINAL
+========================================================= */
+
+.tips-final {
+
+    width: 100%;
+
+    padding: 90px 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(0,200,255,.06)
+        );
+}
+
+
+.tips-final-content {
+
+    max-width: 700px;
+
+    margin: 0 auto;
+}
+
+
+.tips-final i {
+
+    margin-bottom: 20px;
+
+    color: var(--primary-color);
+
+    font-size: 2rem;
+}
+
+
+.tips-final h2 {
+
+    margin-bottom: 15px;
+
+    font-family: var(--font-title);
+
+    font-size: 2rem;
+}
+
+
+.tips-final p {
+
+    color: var(--text-secondary);
+
+    font-size: 1rem;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   13. TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .learning-steps {
+
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .practice-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   14. TABLET PEQUENO
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+
+        padding: 0 20px;
+    }
+
+    .menu {
+
+        margin-left: 0;
+
+        gap: 15px;
+    }
+
+    .buscar-box {
+
+        top: 120px;
+
+        right: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   15. MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        height: auto;
+
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+
+    .logo img {
+
+        width: 160px;
+    }
+
+
+    .menu {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+    }
+
+
+    .buscar-box {
+
+        top: 150px;
+
+        left: 20px;
+
+        right: 20px;
+    }
+
+
+    .tips-hero {
+
+        padding: 60px 25px;
+    }
+
+
+    .tips-hero h1 {
+
+        font-size: 2.5rem;
+    }
+
+
+    .tips-hero p {
+
+        font-size: 1rem;
+    }
+
+
+    .tips-section {
+
+        padding: 60px 20px;
+    }
+
+
+    .section-header {
+
+        margin-bottom: 35px;
+    }
+
+
+    .section-header h2 {
+
+        font-size: 2rem;
+    }
+
+
+    .learning-steps {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .tips-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .practice-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .tip-card {
+
+        padding: 22px;
+    }
+
+
+    .practice-card {
+
+        padding: 25px;
+    }
+
+
+    .mistake-card {
+
+        align-items: flex-start;
+
+        padding: 20px;
+    }
+
+
+    .tips-final {
+
+        padding: 70px 25px;
+    }
+
+}
+
+
+/* =========================================================
+   16. MOBILE PEQUENO
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .tips-hero {
+
+        padding: 50px 20px;
+    }
+
+
+    .tips-hero h1 {
+
+        font-size: 2rem;
+    }
+
+
+    .tips-hero p {
+
+        font-size: .95rem;
+    }
+
+
+    .tips-section {
+
+        padding: 50px 15px;
+    }
+
+
+    .section-header h2 {
+
+        font-size: 1.7rem;
+    }
+
+
+    .section-header p {
+
+        font-size: .9rem;
+    }
+
+
+    .tip-card {
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+
+    .mistake-card {
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+
+    .tips-final h2 {
+
+        font-size: 1.7rem;
+    }
+
+}
+
+
+/* =========================================================
+   17. FOOTER
+========================================================= */
+
+.footer {
+
+    text-align: center;
+
+    padding: 25px 20px;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
+    margin-top: 10px;
+}
+
+
+.footer-social {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-bottom: 15px;
+}
+
+
+.footer-social a {
+
+    color: var(--text-secondary);
+
+    font-size: 1.3rem;
+
+    transition: .3s;
+}
+
+
+.footer-social a:hover {
+
+    color: var(--primary-color);
+}
+
+
+.footer p {
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+}
+```
